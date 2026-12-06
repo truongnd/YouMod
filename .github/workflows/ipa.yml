@@ -357,6 +357,17 @@ jobs:
           cd YTweaks
           make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mv packages/*.deb ${{ github.workspace }}/ytweaks.deb
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+      
+      - name: Verify Go
+        run: |
+          go version
+          which go    
           
       - name: Build Gonerino
         if: ${{ inputs.gonerino }}
